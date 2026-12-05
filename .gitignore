@@ -23,6 +23,9 @@ allure-results/
 allure-report/
 test-results/
 
+# agents 临时文件
+.agents/
+
 # 其他临时文件
 *.http
 *.log

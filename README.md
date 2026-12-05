@@ -52,7 +52,6 @@ GitHub Actions 会在 push / pull request 到 develop、main 分支时安装依�
 
 注意：本仓库不建议直接向 main、develop 分支 push。
 
-
 ## 技术栈
 
 Python 3.13+、pytest、requests、Allure Pytest、GitHub Actions
