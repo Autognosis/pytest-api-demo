@@ -7,7 +7,7 @@
 - `GET /users`：列表、详情、字段完整性
 - `GET /users/9999`：资源不存在的 404 异常场景
 - `POST /users`：创建数据与响应字段校验
-- `GET /posts`：列表数量、响应结构、参数化详情校验
+- `GET /posts`：列表数量、响应结构、参数化详情校验、边界情况。
 - `POST /posts`：创建数据与响应字段校验
 
 ## 项目结构
@@ -25,16 +25,16 @@ pytest-api-demo/
 ## 本地运行
 
 ```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-pytest
+pip install uv
+uv python install 3.13
+uv sync --frozen
+uv run pytest
 ```
 
 生成 JUnit 与 Allure 原始数据：
 
 ```powershell
-pytest --junitxml=test-results/junit.xml --alluredir=test-results/allure-results
+uv run pytest --junitxml=test-results/junit.xml --alluredir=test-results/allure-results
 ```
 
 可通过环境变量切换测试地址和超时时间：
@@ -46,8 +46,12 @@ $env:API_TIMEOUT = "10"
 
 ## CI
 
-GitHub Actions 会在 push / pull request 时安装依赖、执行测试，并上传 JUnit 与 Allure 原始测试产物，便于定位失败原因。
+GitHub Actions 会在 push / pull request 到 develop、main 分支时安装依赖、执行测试，并上传 JUnit 与 Allure 原始测试产物，便于定位失败原因。
+
+对非核心文件（`*.md`,`docs/**`, `README*`,`.github/ISSUE_TEMPLATE/**`）的修改不会触发 CI/CD。
+
+注意：本仓库不建议直接向 main、develop 分支 push。
 
 ## 技术栈
 
-Python 3.11+、pytest、requests、Allure Pytest、GitHub Actions
+Python 3.13+、pytest、requests、Allure Pytest、GitHub Actions
